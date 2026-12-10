@@ -1,0 +1,823 @@
+<Window x:Class="DailyWallpaperForBing.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Daily Wallpaper for Bing"
+        Width="1060"
+        Height="730"
+        MinWidth="920"
+        MinHeight="620"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource AppBgBrush}"
+        FontFamily="Microsoft YaHei UI, Microsoft JhengHei UI, Yu Gothic UI, Malgun Gothic, Segoe UI"
+        Icon="pack://application:,,,/Assets/app.ico">
+
+    <Grid Background="{DynamicResource AppBgBrush}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Navigation Sidebar -->
+        <Border Grid.Column="0"
+                Background="{DynamicResource SidebarBgBrush}"
+                BorderBrush="{DynamicResource CardBorderBrush}"
+                BorderThickness="0,0,1,0"
+                Padding="16,20,16,16">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="24" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Brand Header -->
+                <Grid Grid.Row="0" Margin="4,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="42" />
+                        <ColumnDefinition Width="10" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Image Grid.Column="0"
+                           Source="pack://application:,,,/Assets/logo.png"
+                           Width="40"
+                           Height="40"
+                           VerticalAlignment="Center"
+                           RenderOptions.BitmapScalingMode="HighQuality" />
+                    <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                        <TextBlock Text="Daily Wallpaper for Bing"
+                                   FontSize="14.5"
+                                   FontWeight="Bold"
+                                   TextWrapping="Wrap"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Text="{DynamicResource Loc_BrandSubtitle}"
+                                   FontSize="11.5"
+                                   Foreground="{DynamicResource TextMutedBrush}"
+                                   Margin="0,2,0,0" />
+                    </StackPanel>
+                </Grid>
+
+                <!-- Navigation Menu -->
+                <StackPanel Grid.Row="2">
+                    <RadioButton x:Name="NavTodayRadio"
+                                 Style="{StaticResource NavRadioStyle}"
+                                 GroupName="MainNav"
+                                 IsChecked="True"
+                                 Checked="OnNavSelectionChanged"
+                                 Content="{DynamicResource Loc_NavToday}" />
+                    <RadioButton x:Name="NavHistoryRadio"
+                                 Style="{StaticResource NavRadioStyle}"
+                                 GroupName="MainNav"
+                                 Checked="OnNavSelectionChanged"
+                                 Content="{DynamicResource Loc_NavHistory}" />
+                    <RadioButton x:Name="NavSettingsRadio"
+                                 Style="{StaticResource NavRadioStyle}"
+                                 GroupName="MainNav"
+                                 Checked="OnNavSelectionChanged"
+                                 Content="{DynamicResource Loc_NavSettings}" />
+                </StackPanel>
+
+                <!-- Sidebar Live Schedule Summary & Exit -->
+                <StackPanel Grid.Row="3">
+                    <Border Background="{DynamicResource SubtleCardBgBrush}"
+                            BorderBrush="{DynamicResource CardBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Padding="12,10"
+                            Margin="0,0,0,10">
+                        <StackPanel>
+                            <TextBlock x:Name="SidebarScheduleText"
+                                       Text="08:00 (zh-CN)"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource PrimaryTextAccentBrush}" />
+                            <TextBlock x:Name="SidebarStatusText"
+                                       Text="{DynamicResource Loc_StatusReady}"
+                                       FontSize="11.5"
+                                       Foreground="{DynamicResource TextMutedBrush}"
+                                       TextWrapping="Wrap"
+                                       Margin="0,4,0,0" />
+                        </StackPanel>
+                    </Border>
+                    <Button Style="{StaticResource SecondaryButtonStyle}"
+                            Content="{DynamicResource Loc_BtnExitApp}"
+                            Padding="10,7"
+                            FontSize="12"
+                            Click="OnExitAppClick" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Right Main Content Area -->
+        <Grid Grid.Column="1">
+
+            <!-- ==================== PAGE 1: TODAY'S WALLPAPER ==================== -->
+            <Grid x:Name="TodayPage" Visibility="Visible" Margin="28,24,28,24">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="16" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="14" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{DynamicResource Loc_TodayHeader}"
+                                   FontSize="21"
+                                   FontWeight="Bold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Text="{DynamicResource Loc_TodaySubHeader}"
+                                   FontSize="12.5"
+                                   Foreground="{DynamicResource TextMutedBrush}"
+                                   Margin="0,3,0,0" />
+                    </StackPanel>
+                    <Button x:Name="UpdateNowButton"
+                            Grid.Column="1"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Content="{DynamicResource Loc_BtnUpdateNow}"
+                            Click="OnUpdateNowClick" />
+                </Grid>
+
+                <Border Grid.Row="2"
+                        Background="#0B1324"
+                        CornerRadius="12"
+                        BorderBrush="{DynamicResource CardBorderBrush}"
+                        BorderThickness="1"
+                        ClipToBounds="True">
+                    <Grid>
+                        <StackPanel x:Name="PreviewEmptyPlaceholder"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center">
+                            <TextBlock Text="{DynamicResource Loc_PreviewEmptyLine1}"
+                                       Foreground="#D1D5DB"
+                                       FontSize="14"
+                                       HorizontalAlignment="Center" />
+                            <TextBlock Text="{DynamicResource Loc_PreviewEmptyLine2}"
+                                       Foreground="#9CA3AF"
+                                       FontSize="12"
+                                       Margin="0,6,0,0"
+                                       HorizontalAlignment="Center" />
+                        </StackPanel>
+
+                        <Image x:Name="TodayPreviewImage"
+                               Stretch="UniformToFill"
+                               RenderOptions.BitmapScalingMode="HighQuality" />
+
+                        <StackPanel Orientation="Horizontal"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Top"
+                                    Margin="14,14,0,0">
+                            <Border Background="#CC0F172A" CornerRadius="6" Padding="10,4" Margin="0,0,8,0">
+                                <TextBlock x:Name="BadgeDateText" Text="--" Foreground="White" FontSize="12" FontWeight="SemiBold" />
+                            </Border>
+                            <Border Background="#CC0284C7" CornerRadius="6" Padding="10,4" Margin="0,0,8,0">
+                                <TextBlock x:Name="BadgeResolutionText" Text="4K UHD" Foreground="White" FontSize="12" FontWeight="SemiBold" />
+                            </Border>
+                            <Border Background="#CC1E293B" CornerRadius="6" Padding="10,4">
+                                <TextBlock x:Name="BadgeRegionText" Text="zh-CN" Foreground="#E2E8F0" FontSize="12" />
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Row="4"
+                        Background="{DynamicResource CardBgBrush}"
+                        BorderBrush="{DynamicResource CardBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        Padding="18,15">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="12" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0">
+                            <TextBlock x:Name="TodayTitleText"
+                                       Text="{DynamicResource Loc_TodayDefaultTitle}"
+                                       FontSize="16"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"
+                                       TextTrimming="CharacterEllipsis" />
+                            <TextBlock x:Name="TodayCopyrightText"
+                                       Text="{DynamicResource Loc_TodayDefaultDesc}"
+                                       FontSize="12.5"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                       TextWrapping="Wrap"
+                                       Margin="0,5,0,0" />
+                        </StackPanel>
+
+                        <WrapPanel Grid.Row="2" Orientation="Horizontal">
+                            <Button Style="{StaticResource SecondaryButtonStyle}"
+                                    Content="{DynamicResource Loc_BtnOpen1080}"
+                                    Margin="0,0,10,0"
+                                    Click="OnOpen1080FolderClick" />
+                            <Button Style="{StaticResource SecondaryButtonStyle}"
+                                    Content="{DynamicResource Loc_BtnOpen4K}"
+                                    Margin="0,0,10,0"
+                                    Click="OnOpen4KFolderClick" />
+                            <Button x:Name="OpenCopyrightLinkButton"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Content="{DynamicResource Loc_BtnViewCopyright}"
+                                    Visibility="Collapsed"
+                                    Click="OnOpenCopyrightLinkClick" />
+                        </WrapPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- ==================== PAGE 2: LOCAL HISTORY GALLERY ==================== -->
+            <Grid x:Name="HistoryPage" Visibility="Collapsed" Margin="28,24,28,24">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="16" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Loc_HistoryHeader}"
+                                   FontSize="21"
+                                   FontWeight="Bold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock x:Name="HistorySummaryText"
+                                   FontSize="12.5"
+                                   Foreground="{DynamicResource TextMutedBrush}"
+                                   Margin="0,3,0,0" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Style="{StaticResource SecondaryButtonStyle}"
+                                Content="{DynamicResource Loc_BtnRefreshList}"
+                                Click="OnRefreshHistoryClick" />
+                    </StackPanel>
+                </Grid>
+
+                <Border x:Name="HistoryEmptyBorder"
+                        Grid.Row="2"
+                        Background="{DynamicResource CardBgBrush}"
+                        BorderBrush="{DynamicResource CardBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        Visibility="Collapsed">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="{DynamicResource Loc_HistoryEmptyTitle}"
+                                   FontSize="15"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   HorizontalAlignment="Center" />
+                        <TextBlock Text="{DynamicResource Loc_HistoryEmptyDesc}"
+                                   FontSize="12.5"
+                                   Foreground="{DynamicResource TextMutedBrush}"
+                                   Margin="0,6,0,0"
+                                   HorizontalAlignment="Center" />
+                    </StackPanel>
+                </Border>
+
+                <ScrollViewer x:Name="HistoryScrollViewer"
+                              Grid.Row="2"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+                    <ItemsControl x:Name="HistoryItemsControl">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{DynamicResource CardBgBrush}"
+                                        BorderBrush="{DynamicResource CardBorderBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="11"
+                                        Padding="13"
+                                        Margin="0,0,6,12">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="210" />
+                                            <ColumnDefinition Width="16" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="14" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <Border Grid.Column="0"
+                                                Height="118"
+                                                CornerRadius="8"
+                                                Background="#0F172A"
+                                                ClipToBounds="True">
+                                            <Image Source="{Binding Thumbnail}"
+                                                   Stretch="UniformToFill"
+                                                   RenderOptions.BitmapScalingMode="HighQuality" />
+                                        </Border>
+
+                                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                            <WrapPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                                <Border Background="{DynamicResource TagNeutralBgBrush}" CornerRadius="5" Padding="8,2" Margin="0,0,6,0">
+                                                    <TextBlock Text="{Binding Date}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource TagNeutralFgBrush}" />
+                                                </Border>
+                                                <Border Background="{DynamicResource PrimaryLightBrush}" CornerRadius="5" Padding="8,2" Margin="0,0,6,0">
+                                                    <TextBlock Text="{Binding ResolutionBadge}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextAccentBrush}" />
+                                                </Border>
+                                                <Border Background="{DynamicResource TagRegionBgBrush}" CornerRadius="5" Padding="8,2" Margin="0,0,6,0">
+                                                    <TextBlock Text="{Binding Region}" FontSize="11.5" Foreground="{DynamicResource TagRegionFgBrush}" />
+                                                </Border>
+                                                <Border Background="{DynamicResource PrimaryBrush}"
+                                                        CornerRadius="5"
+                                                        Padding="8,2"
+                                                        Visibility="{Binding IsCurrentWallpaper, Converter={StaticResource BoolToVis}}">
+                                                    <TextBlock Text="{DynamicResource Loc_BadgeCurrent}" FontSize="11.5" FontWeight="SemiBold" Foreground="White" />
+                                                </Border>
+                                            </WrapPanel>
+
+                                            <TextBlock Text="{Binding Title}"
+                                                       FontSize="15"
+                                                       FontWeight="Bold"
+                                                       Foreground="{DynamicResource TextPrimaryBrush}"
+                                                       TextTrimming="CharacterEllipsis" />
+
+                                            <TextBlock Text="{Binding Copyright}"
+                                                       FontSize="12"
+                                                       Foreground="{DynamicResource TextMutedBrush}"
+                                                       TextWrapping="Wrap"
+                                                       MaxHeight="36"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       Margin="0,5,0,0" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="4" VerticalAlignment="Center" MinWidth="126">
+                                            <Button Style="{StaticResource PrimaryButtonStyle}"
+                                                    Content="{DynamicResource Loc_BtnSetDesktop}"
+                                                    Padding="14,7"
+                                                    FontSize="12.5"
+                                                    Tag="{Binding}"
+                                                    Click="OnHistorySetDesktopClick" />
+                                            <Button Style="{StaticResource SecondaryButtonStyle}"
+                                                    Content="{DynamicResource Loc_BtnOpenLocation}"
+                                                    Padding="12,6"
+                                                    FontSize="12"
+                                                    Margin="0,8,0,0"
+                                                    Tag="{Binding}"
+                                                    Click="OnHistoryOpenFileLocationClick" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+
+            <!-- ==================== PAGE 3: SETTINGS (STORE COMPLIANT) ==================== -->
+            <Grid x:Name="SettingsPage" Visibility="Collapsed" Margin="28,24,28,20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="14" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="12" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0">
+                    <TextBlock Text="{DynamicResource Loc_SettingsHeader}"
+                               FontSize="21"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <TextBlock Text="{DynamicResource Loc_SettingsSubHeader}"
+                               FontSize="12.5"
+                               Foreground="{DynamicResource TextMutedBrush}"
+                               Margin="0,3,0,0" />
+                </StackPanel>
+
+                <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Padding="0,0,8,0">
+                    <StackPanel>
+
+                        <!-- Section 1: General & Appearance -->
+                        <Border Background="{DynamicResource CardBgBrush}"
+                                BorderBrush="{DynamicResource CardBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="11"
+                                Padding="18,16"
+                                Margin="0,0,0,14">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource Loc_SecGeneralTitle}"
+                                           FontSize="15"
+                                           FontWeight="Bold"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                                <TextBlock Text="{DynamicResource Loc_SecGeneralDesc}"
+                                           FontSize="12"
+                                           Foreground="{DynamicResource TextMutedBrush}"
+                                           Margin="0,3,0,14" />
+
+                                <Grid Margin="0,0,0,14">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="260" />
+                                        <ColumnDefinition Width="32" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="{DynamicResource Loc_LabelLanguage}"
+                                                   FontSize="13"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                                   Margin="0,0,0,6" />
+                                        <ComboBox x:Name="LanguageComboBox"
+                                                  Style="{StaticResource ModernComboBoxStyle}"
+                                                  Height="34"
+                                                  SelectionChanged="OnLanguageSelectionChanged" />
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="{DynamicResource Loc_LabelTheme}"
+                                                   FontSize="13"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                                   Margin="0,0,0,8" />
+                                        <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <RadioButton x:Name="ThemeLightRadio"
+                                                         Content="{DynamicResource Loc_ThemeLight}"
+                                                         GroupName="ThemeMode"
+                                                         FontSize="13.5"
+                                                         Margin="0,4,26,4"
+                                                         Checked="OnThemeRadioChecked" />
+                                            <RadioButton x:Name="ThemeDarkRadio"
+                                                         Content="{DynamicResource Loc_ThemeDark}"
+                                                         GroupName="ThemeMode"
+                                                         FontSize="13.5"
+                                                         Margin="0,4,0,4"
+                                                         Checked="OnThemeRadioChecked" />
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Border Background="{DynamicResource SubtleCardBgBrush}"
+                                        BorderBrush="{DynamicResource CardBorderBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="8"
+                                        Padding="13,11">
+                                    <StackPanel>
+                                        <WrapPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,8">
+                                            <CheckBox x:Name="AutoStartCheckBox"
+                                                      Content="{DynamicResource Loc_ChkAutoStart}"
+                                                      FontSize="13"
+                                                      VerticalAlignment="Center"
+                                                      Margin="0,0,14,0" />
+                                            <Button Style="{StaticResource SecondaryButtonStyle}"
+                                                    Content="{DynamicResource Loc_BtnOpenStartupSettings}"
+                                                    Padding="10,4"
+                                                    FontSize="12"
+                                                    Click="OnOpenWindowsStartupSettingsClick" />
+                                        </WrapPanel>
+                                        <CheckBox x:Name="MinimizeToTrayCheckBox"
+                                                  Content="{DynamicResource Loc_ChkMinToTray}"
+                                                  FontSize="13" />
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Section 2: Auto Fetch & Schedule -->
+                        <Border Background="{DynamicResource CardBgBrush}"
+                                BorderBrush="{DynamicResource CardBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="11"
+                                Padding="18,16"
+                                Margin="0,0,0,14">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource Loc_SecScheduleTitle}"
+                                           FontSize="15"
+                                           FontWeight="Bold"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                                <TextBlock Text="{DynamicResource Loc_SecScheduleDesc}"
+                                           FontSize="12"
+                                           Foreground="{DynamicResource TextMutedBrush}"
+                                           Margin="0,3,0,14" />
+
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,14">
+                                    <TextBlock Text="{DynamicResource Loc_LabelRegion}"
+                                               FontSize="13"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextSecondaryBrush}"
+                                               VerticalAlignment="Center"
+                                               Margin="0,0,10,0" />
+                                    <ComboBox x:Name="RegionComboBox"
+                                              Style="{StaticResource ModernComboBoxStyle}"
+                                              Width="260"
+                                              Height="34" />
+                                </StackPanel>
+
+                                <Border Background="{DynamicResource SubtleCardBgBrush}"
+                                        BorderBrush="{DynamicResource CardBorderBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="8"
+                                        Padding="13,10"
+                                        Margin="0,0,0,10">
+                                    <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <CheckBox x:Name="StartupDelayCheckBox"
+                                                  Content="{DynamicResource Loc_ChkStartupDelayPrefix}"
+                                                  FontSize="13"
+                                                  VerticalAlignment="Center" />
+                                        <TextBox x:Name="StartupDelayMinutesTextBox"
+                                                 Style="{StaticResource ModernTextBoxStyle}"
+                                                 Width="60"
+                                                 Margin="8,0"
+                                                 HorizontalContentAlignment="Center"
+                                                 IsEnabled="{Binding IsChecked, ElementName=StartupDelayCheckBox}"
+                                                 PreviewTextInput="OnNumericPreviewTextInput" />
+                                        <TextBlock Text="{DynamicResource Loc_ChkStartupDelaySuffix}"
+                                                   FontSize="13"
+                                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                                   VerticalAlignment="Center" />
+                                    </WrapPanel>
+                                </Border>
+
+                                <Border Background="{DynamicResource SubtleCardBgBrush}"
+                                        BorderBrush="{DynamicResource CardBorderBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="8"
+                                        Padding="13,11">
+                                    <StackPanel>
+                                        <CheckBox x:Name="DailyScheduleCheckBox"
+                                                  Content="{DynamicResource Loc_ChkDailySchedule}"
+                                                  FontSize="13"
+                                                  Margin="0,0,0,10" />
+                                        <WrapPanel Orientation="Horizontal"
+                                                   VerticalAlignment="Center"
+                                                   Margin="22,0,0,0"
+                                                   IsEnabled="{Binding IsChecked, ElementName=DailyScheduleCheckBox}">
+                                            <TextBlock Text="{DynamicResource Loc_LabelScheduleTime}"
+                                                       FontSize="13"
+                                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                                       VerticalAlignment="Center"
+                                                       Margin="0,0,8,0" />
+                                            <TextBox x:Name="ScheduleHourTextBox"
+                                                     Style="{StaticResource ModernTextBoxStyle}"
+                                                     Width="56"
+                                                     MaxLength="2"
+                                                     HorizontalContentAlignment="Center"
+                                                     PreviewTextInput="OnNumericPreviewTextInput" />
+                                            <TextBlock Text=" : "
+                                                       FontSize="16"
+                                                       FontWeight="Bold"
+                                                       Foreground="{DynamicResource TextPrimaryBrush}"
+                                                       VerticalAlignment="Center"
+                                                       Margin="4,0" />
+                                            <TextBox x:Name="ScheduleMinuteTextBox"
+                                                     Style="{StaticResource ModernTextBoxStyle}"
+                                                     Width="56"
+                                                     MaxLength="2"
+                                                     HorizontalContentAlignment="Center"
+                                                     PreviewTextInput="OnNumericPreviewTextInput" />
+                                            <TextBlock Text="{DynamicResource Loc_Label24Hour}"
+                                                       FontSize="12"
+                                                       Foreground="{DynamicResource TextMutedBrush}"
+                                                       VerticalAlignment="Center"
+                                                       Margin="10,0,0,0" />
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Section 3: Resolution, Save Folders & Past Wallpapers -->
+                        <Border Background="{DynamicResource CardBgBrush}"
+                                BorderBrush="{DynamicResource CardBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="11"
+                                Padding="18,16"
+                                Margin="0,0,0,14">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource Loc_SecDownloadTitle}"
+                                           FontSize="15"
+                                           FontWeight="Bold"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                                <TextBlock Text="{DynamicResource Loc_SecDownloadDesc}"
+                                           FontSize="12"
+                                           Foreground="{DynamicResource TextMutedBrush}"
+                                           Margin="0,3,0,12" />
+
+                                <TextBlock Text="{DynamicResource Loc_LabelResMode}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6" />
+                                <WrapPanel Orientation="Horizontal" Margin="0,0,0,14">
+                                    <RadioButton x:Name="ModeBothRadio"
+                                                 Content="{DynamicResource Loc_ModeBoth}"
+                                                 GroupName="ResMode"
+                                                 Margin="0,0,22,4"
+                                                 FontSize="13" />
+                                    <RadioButton x:Name="Mode1080Radio"
+                                                 Content="{DynamicResource Loc_Mode1080}"
+                                                 GroupName="ResMode"
+                                                 Margin="0,0,22,4"
+                                                 FontSize="13" />
+                                    <RadioButton x:Name="Mode4KRadio"
+                                                 Content="{DynamicResource Loc_Mode4K}"
+                                                 GroupName="ResMode"
+                                                 Margin="0,0,0,4"
+                                                 FontSize="13" />
+                                </WrapPanel>
+
+                                <TextBlock Text="{DynamicResource Loc_LabelFolder1080}" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,5" />
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="8" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="8" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="Folder1080TextBox" Grid.Column="0" Style="{StaticResource ModernTextBoxStyle}" />
+                                    <Button Grid.Column="2" Style="{StaticResource SecondaryButtonStyle}" Content="{DynamicResource Loc_BtnBrowse}" Click="OnBrowse1080FolderClick" />
+                                    <Button Grid.Column="4" Style="{StaticResource SecondaryButtonStyle}" Content="{DynamicResource Loc_BtnOpenShort}" Click="OnOpen1080FolderFromSettingsClick" />
+                                </Grid>
+
+                                <TextBlock Text="{DynamicResource Loc_LabelFolder4K}" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,5" />
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="8" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="8" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="Folder4KTextBox" Grid.Column="0" Style="{StaticResource ModernTextBoxStyle}" />
+                                    <Button Grid.Column="2" Style="{StaticResource SecondaryButtonStyle}" Content="{DynamicResource Loc_BtnBrowse}" Click="OnBrowse4KFolderClick" />
+                                    <Button Grid.Column="4" Style="{StaticResource SecondaryButtonStyle}" Content="{DynamicResource Loc_BtnOpenShort}" Click="OnOpen4KFolderFromSettingsClick" />
+                                </Grid>
+
+                                <Border Background="{DynamicResource SubtleCardBgBrush}"
+                                        BorderBrush="{DynamicResource CardBorderBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="8"
+                                        Padding="13,10">
+                                    <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="{DynamicResource Loc_LabelPastWallpapers}"
+                                                   FontSize="13"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                                   VerticalAlignment="Center"
+                                                   Margin="0,2,10,2" />
+
+                                        <ComboBox x:Name="PastDaysComboBox"
+                                                  Style="{StaticResource ModernComboBoxStyle}"
+                                                  Width="126"
+                                                  Height="32"
+                                                  Margin="0,2,12,2" />
+
+                                        <Button x:Name="DownloadPastButton"
+                                                Style="{StaticResource PrimaryButtonStyle}"
+                                                Content="{DynamicResource Loc_BtnDownloadPast}"
+                                                Padding="16,6"
+                                                FontSize="12.5"
+                                                Margin="0,2,0,2"
+                                                Click="OnDownloadPastWallpapersClick" />
+                                    </WrapPanel>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Section 4: Auto Cleanup -->
+                        <Border Background="{DynamicResource CardBgBrush}"
+                                BorderBrush="{DynamicResource CardBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="11"
+                                Padding="18,16"
+                                Margin="0,0,0,14">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource Loc_SecCleanupTitle}"
+                                           FontSize="15"
+                                           FontWeight="Bold"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                                <TextBlock Text="{DynamicResource Loc_SecCleanupDesc}"
+                                           FontSize="12"
+                                           Foreground="{DynamicResource TextMutedBrush}"
+                                           Margin="0,3,0,12" />
+
+                                <CheckBox x:Name="AutoCleanupCheckBox"
+                                          Content="{DynamicResource Loc_ChkAutoCleanup}"
+                                          FontSize="13.5"
+                                          VerticalContentAlignment="Center"
+                                          Margin="0,0,0,12" />
+
+                                <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Loc_LabelKeepRecent}" FontSize="13" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                    <TextBox x:Name="RetentionDaysTextBox"
+                                             Style="{StaticResource ModernTextBoxStyle}"
+                                             Width="76"
+                                             Margin="8,0"
+                                             HorizontalContentAlignment="Center"
+                                             IsEnabled="{Binding IsChecked, ElementName=AutoCleanupCheckBox}"
+                                             PreviewTextInput="OnNumericPreviewTextInput" />
+                                    <TextBlock Text="{DynamicResource Loc_LabelKeepDaysSuffix}"
+                                               FontSize="13"
+                                               VerticalAlignment="Center"
+                                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                                    <Button Style="{StaticResource SecondaryButtonStyle}"
+                                            Content="{DynamicResource Loc_BtnCleanNow}"
+                                            Padding="12,6"
+                                            FontSize="12"
+                                            Margin="16,0,0,0"
+                                            IsEnabled="{Binding IsChecked, ElementName=AutoCleanupCheckBox}"
+                                            Click="OnRunCleanupNowClick" />
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Section 5: About & Privacy Policy (Store-Compliant, No External Self-Updater) -->
+                        <Border Background="{DynamicResource CardBgBrush}"
+                                BorderBrush="{DynamicResource CardBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="11"
+                                Padding="18,16"
+                                Margin="0,0,0,6">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource Loc_SecAboutTitle}"
+                                           FontSize="15"
+                                           FontWeight="Bold"
+                                           Foreground="{DynamicResource TextPrimaryBrush}"
+                                           Margin="0,0,0,10" />
+
+                                <WrapPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,10">
+                                    <TextBlock Text="{DynamicResource Loc_LabelCurrentVersion}"
+                                               FontSize="13"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                                    <TextBlock x:Name="CurrentVersionValueText"
+                                               Text="Daily Wallpaper for Bing v1.0.0"
+                                               FontSize="13"
+                                               Foreground="{DynamicResource TextPrimaryBrush}"
+                                               Margin="6,0,26,0" />
+
+                                    <TextBlock Text="{DynamicResource Loc_LabelGitHubRepo}"
+                                               FontSize="13"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                                    <TextBlock x:Name="GitHubRepoValueText"
+                                               Text="https://github.com/biner6-coder/Daily-Wallpaper-for-Bing"
+                                               FontSize="13"
+                                               Foreground="{DynamicResource PrimaryTextAccentBrush}"
+                                               TextDecorations="Underline"
+                                               Cursor="Hand"
+                                               Margin="6,0,0,0"
+                                               MouseLeftButtonUp="OnGitHubLinkClick" />
+                                </WrapPanel>
+
+                                <WrapPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,10">
+                                    <Button Style="{StaticResource SecondaryButtonStyle}"
+                                            Content="{DynamicResource Loc_BtnOpenGitHub}"
+                                            Padding="14,7"
+                                            FontSize="12.5"
+                                            Margin="0,0,10,0"
+                                            Click="OnOpenGitHubButtonClick" />
+
+                                    <Button Style="{StaticResource PrimaryButtonStyle}"
+                                            Content="{DynamicResource Loc_BtnPrivacyPolicy}"
+                                            Padding="16,7"
+                                            FontSize="12.5"
+                                            Click="OnOpenPrivacyPolicyClick" />
+                                </WrapPanel>
+
+                                <TextBlock Text="{DynamicResource Loc_AboutStoreNote}"
+                                           FontSize="12"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"
+                                           Margin="0,0,0,4" />
+                                <TextBlock Text="{DynamicResource Loc_AboutDisclaimer}"
+                                           FontSize="11.5"
+                                           Foreground="{DynamicResource TextMutedBrush}"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Sticky Save Settings Footer -->
+                <Border Grid.Row="4"
+                        Background="{DynamicResource CardBgBrush}"
+                        BorderBrush="{DynamicResource CardBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="16,11">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="SettingsSavedHintText"
+                                   Text="{DynamicResource Loc_SaveHintDefault}"
+                                   FontSize="12.5"
+                                   Foreground="{DynamicResource TextMutedBrush}"
+                                   VerticalAlignment="Center" />
+                        <Button Grid.Column="1"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                Content="{DynamicResource Loc_BtnSaveSettings}"
+                                Padding="26,9"
+                                Click="OnSaveSettingsClick" />
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

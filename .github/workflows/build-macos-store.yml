@@ -1,0 +1,46 @@
+name: Build macOS Universal Store App
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  pull_request:
+    paths:
+      - "macos/**"
+      - ".github/workflows/build-macos-store.yml"
+  workflow_dispatch:
+    inputs:
+      app_version:
+        description: "App version string (e.g. 1.0.0)"
+        required: false
+        default: "1.0.0"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-mas-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-macos-universal:
+    name: Build & Verify macOS Universal App Bundle
+    runs-on: macos-15-intel
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Universal (arm64 + x86_64) App & Run Self-Test
+        run: |
+          VER="${{ inputs.app_version }}"
+          if [[ -z "${VER}" ]]; then VER="1.0.0"; fi
+          bash macos/build_mas_app.sh "${VER}"
+
+      - name: Upload Universal macOS App Bundle Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DailyWallpaperForBing-macOS-Universal-App
+          path: dist/DailyWallpaperForBing_*_macos_universal_app.zip

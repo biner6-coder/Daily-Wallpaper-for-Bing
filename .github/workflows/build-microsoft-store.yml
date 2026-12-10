@@ -1,0 +1,77 @@
+name: Build Microsoft Store MSIX (x64 & arm64)
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  pull_request:
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "packaging/**"
+      - "build_msix.ps1"
+      - ".github/workflows/build-microsoft-store.yml"
+  workflow_dispatch:
+    inputs:
+      identity_name:
+        description: "Partner Center Package/Identity/Name (leave empty to use store_identity.json)"
+        required: false
+        default: ""
+      publisher:
+        description: "Partner Center Package/Identity/Publisher, e.g. CN=XXXX-... (leave empty to use store_identity.json)"
+        required: false
+        default: ""
+      publisher_display_name:
+        description: "Partner Center PublisherDisplayName (leave empty to use store_identity.json)"
+        required: false
+        default: ""
+      msix_version:
+        description: "4-part MSIX package version (must end with .0 for Microsoft Store, e.g. 1.0.0.0)"
+        required: false
+        default: "1.0.0.0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-msix-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-msix:
+    name: Test & Build Microsoft Store MSIX Bundle
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Build x64 & arm64 MSIX and Store Bundle
+        shell: pwsh
+        env:
+          IN_IDENTITY_NAME: ${{ inputs.identity_name }}
+          IN_PUBLISHER: ${{ inputs.publisher }}
+          IN_PUB_DISPLAY: ${{ inputs.publisher_display_name }}
+          IN_VERSION: ${{ inputs.msix_version }}
+        run: |
+          $ver = if ([string]::IsNullOrWhiteSpace($env:IN_VERSION)) { "1.0.0.0" } else { $env:IN_VERSION }
+          ./build_msix.ps1 `
+            -IdentityName $env:IN_IDENTITY_NAME `
+            -Publisher $env:IN_PUBLISHER `
+            -PublisherDisplayName $env:IN_PUB_DISPLAY `
+            -Version $ver
+
+      - name: Upload Microsoft Store MSIX packages as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DailyWallpaperForBing-MicrosoftStore-MSIX
+          path: |
+            dist/*.msix
+            dist/*.msixbundle

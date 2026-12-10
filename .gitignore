@@ -1,0 +1,15 @@
+bin/
+obj/
+.vs/
+.nuget/
+.dotnet_home/
+.msix_staging/
+dist/
+*.msix
+*.msixbundle
+*.msixupload
+*.dmg
+*.pkg
+macos/.build/
+macos/.swiftpm/
+macos/.dmg_work/
