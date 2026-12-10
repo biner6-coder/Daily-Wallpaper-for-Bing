@@ -8,8 +8,3 @@ dist/
 *.msix
 *.msixbundle
 *.msixupload
-*.dmg
-*.pkg
-macos/.build/
-macos/.swiftpm/
-macos/.dmg_work/

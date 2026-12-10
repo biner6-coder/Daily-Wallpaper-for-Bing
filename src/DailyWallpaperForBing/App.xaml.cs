@@ -24,6 +24,15 @@ public partial class App : System.Windows.Application
     {
         base.OnStartup(e);
 
+        var exportArg = e.Args.FirstOrDefault(a => a.StartsWith("--export-screenshots=", StringComparison.OrdinalIgnoreCase));
+        if (exportArg is not null)
+        {
+            var outDir = exportArg["--export-screenshots=".Length..].Trim('"');
+            ScreenshotExporter.ExportEnglishStoreScreenshots(outDir);
+            Environment.Exit(0);
+            return;
+        }
+
         _instanceMutex = new Mutex(true, SingleInstanceMutexName, out bool createdNew);
         if (!createdNew)
         {

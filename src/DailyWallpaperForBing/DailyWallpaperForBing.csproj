@@ -12,7 +12,7 @@
     <FileVersion>1.0.0.0</FileVersion>
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
     <Product>Daily Wallpaper for Bing</Product>
-    <Company>biner6-coder</Company>
+    <Company>Biner6</Company>
     <Description>Daily Wallpaper for Bing - 1080P &amp; 4K UHD Desktop Wallpaper Switcher</Description>
     <ApplicationIcon>..\..\assets\app.ico</ApplicationIcon>
   </PropertyGroup>
