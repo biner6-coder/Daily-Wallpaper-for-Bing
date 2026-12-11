@@ -12,8 +12,15 @@
 
 **中文** · [English](README.en.md) · [隐私政策](PRIVACY.md) · [微软商店上架指南](STORE_SUBMISSION_GUIDE.md)
 
+<p>
+  <a href="https://apps.microsoft.com/detail/9PGX87X46SH8">
+    <img src="https://get.microsoft.com/images/zh-cn%20dark.svg" width="210" alt="从 Microsoft Store 获取" />
+  </a>
+</p>
+
+<a href="https://apps.microsoft.com/detail/9PGX87X46SH8"><img alt="Microsoft Store 已上架" src="https://img.shields.io/badge/Microsoft%20Store-Available%20Now-0284c7?style=flat-square&logo=windows&logoColor=white"></a>
 <a href="LICENSE"><img alt="许可证 MIT" src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-555555?style=flat-square"></a>
-<img alt="Windows 10 / 11 MSIX x64 & ARM64" src="https://img.shields.io/badge/Microsoft%20Store-MSIX%20x64%20%7C%20ARM64-0284c7?style=flat-square&logo=windows&logoColor=white">
+<img alt="Windows 10 / 11 MSIX x64 & ARM64" src="https://img.shields.io/badge/Windows%2010%20%2F%2011-x64%20%7C%20ARM64-0078d4?style=flat-square&logo=windows&logoColor=white">
 <img alt="Built with Google Antigravity" src="https://img.shields.io/badge/Built%20with-Google%20Antigravity-4285F4?style=flat-square&logo=google&logoColor=white">
 
 ![Daily Wallpaper for Bing 今日壁纸界面](image/Store_Screenshot_1_Today_Light.png)
@@ -38,6 +45,12 @@
   - **原生 MSIX 双架构打包**：一键生成同时包含 `x64` 与 `ARM64` 的 `.msixbundle` 微软商店上架包；
   - **系统原生自启**：采用 MSIX `desktop:StartupTask`（直接在“Windows 设置 → 应用 → 启动”管理，零注册表 `Run` 键污染）；
   - **零隐私收集与外部自更新**：无账号、无统计追踪、无绕过商店的外部自更新模块，完整遵循 [隐私政策 (PRIVACY.md)](PRIVACY.md)。
+
+## 安装
+
+直接从 **Microsoft Store（微软应用商店）** 免费获取安装（自动适配 Windows 10 / 11 `x64` 与 `ARM64` 设备，并支持商店自动更新）：
+
+- **微软应用商店主页**：https://apps.microsoft.com/detail/9PGX87X46SH8
 
 ## 构建与打包（Microsoft Store `MSIX` / `.msixbundle`）
 

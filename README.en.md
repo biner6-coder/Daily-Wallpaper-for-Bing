@@ -12,8 +12,15 @@ Zero ads, zero telemetry, and zero personal data collection — fetches daily fe
 
 [中文](README.md) · **English** · [Privacy Policy](PRIVACY.md) · [Store Submission Guide](STORE_SUBMISSION_GUIDE.md)
 
+<p>
+  <a href="https://apps.microsoft.com/detail/9PGX87X46SH8">
+    <img src="https://get.microsoft.com/images/en-us%20dark.svg" width="210" alt="Get it from Microsoft Store" />
+  </a>
+</p>
+
+<a href="https://apps.microsoft.com/detail/9PGX87X46SH8"><img alt="Available on Microsoft Store" src="https://img.shields.io/badge/Microsoft%20Store-Available%20Now-0284c7?style=flat-square&logo=windows&logoColor=white"></a>
 <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-555555?style=flat-square"></a>
-<img alt="Windows 10 / 11 MSIX x64 & ARM64" src="https://img.shields.io/badge/Microsoft%20Store-MSIX%20x64%20%7C%20ARM64-0284c7?style=flat-square&logo=windows&logoColor=white">
+<img alt="Windows 10 / 11 MSIX x64 & ARM64" src="https://img.shields.io/badge/Windows%2010%20%2F%2011-x64%20%7C%20ARM64-0078d4?style=flat-square&logo=windows&logoColor=white">
 <img alt="Built with Google Antigravity" src="https://img.shields.io/badge/Built%20with-Google%20Antigravity-4285F4?style=flat-square&logo=google&logoColor=white">
 
 ![Daily Wallpaper for Bing Today view](image/Store_Screenshot_1_Today_Light.png)
@@ -38,6 +45,12 @@ Zero ads, zero telemetry, and zero personal data collection — fetches daily fe
   - **Native MSIX bundle**: unified `x64 + ARM64` `.msixbundle` package for Microsoft Store;
   - **Native Windows startup management**: uses MSIX `desktop:StartupTask` (managed directly in *Windows Settings → Apps → Startup* without modifying registry `Run` keys);
   - **Privacy by design**: no accounts, no analytics trackers, and no external self-updater — governed by [PRIVACY.md](PRIVACY.md).
+
+## Install
+
+Get **Daily Wallpaper for Bing** for free directly from the **Microsoft Store** (natively supports both `x64` and `ARM64` Windows 10 & Windows 11 PCs with automatic Store updates):
+
+- **Microsoft Store**: https://apps.microsoft.com/detail/9PGX87X46SH8
 
 ## Build & Package (Microsoft Store `MSIX` / `.msixbundle`)
 
